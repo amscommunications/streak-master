@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">StreakMaster</string>
+    <string name="title_activity_main">StreakMaster</string>
+    <string name="package_name">com.streakmaster.app</string>
+    <string name="custom_url_scheme">com.streakmaster.app</string>
+</resources>

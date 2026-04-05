@@ -1,0 +1,98 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "com.streakmaster.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.streakmaster.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // ── Store-specific product flavors ────────────────────────────────────────
+    // Build with: gradlew assembleGoogleRelease / assembleAmazonRelease / etc.
+    // Or use npm run android:google | android:amazon | android:samsung | android:huawei | android:aptoide
+    flavorDimensions "store"
+    productFlavors {
+        google {
+            dimension "store"
+            // Standard Google Play build — no extra config needed
+        }
+        amazon {
+            dimension "store"
+            // Amazon Appstore requires APK (not AAB)
+            // Build → Generate Signed APK (not Bundle) when targeting Amazon
+        }
+        samsung {
+            dimension "store"
+            // Samsung Galaxy Store accepts standard Android APKs/AABs
+            // Samsung IAP 6.0+ is compatible with Google Play Billing API
+        }
+        huawei {
+            dimension "store"
+            // HMS Core required — see dependencies below
+            // Place agconnect-services.json in android/app/ before building
+        }
+        aptoide {
+            dimension "store"
+            // Aptoide accepts standard Android APKs
+            // Aptoide In-App Billing is compatible with Google Play Billing API
+        }
+        firetv {
+            dimension "store"
+            // Amazon Fire TV + Fire Tablet build
+            // Same Amazon Appstore billing (AMAZON_APPSTORE platform)
+            // AndroidManifest already declares LEANBACK_LAUNCHER + leanback feature
+            // Submit via developer.amazon.com → Device Support → Fire TV / Fire Tablet
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+
+    // Huawei HMS IAP — only included in the 'huawei' flavor build
+    // Run: npm install @hmscore/cordova-plugin-hms-iap && npx cap sync android
+    // Also add to android/build.gradle → allprojects.repositories:
+    //   maven { url 'https://developer.huawei.com/repo/' }
+    huaweiImplementation 'com.huawei.hms:iap:6.10.0.300'
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

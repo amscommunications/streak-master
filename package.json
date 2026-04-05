@@ -1,0 +1,48 @@
+{
+  "name": "streak-master",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "android": "npm run build && npx cap sync android && npx cap open android",
+    "build:google":  "vite build --mode google",
+    "build:amazon":  "vite build --mode amazon",
+    "build:samsung": "vite build --mode samsung",
+    "build:huawei":  "vite build --mode huawei",
+    "build:aptoide": "vite build --mode aptoide",
+    "android:google":  "npm run build:google  && npx cap sync android && npx cap open android",
+    "android:amazon":  "npm run build:amazon  && npx cap sync android && npx cap open android",
+    "android:samsung": "npm run build:samsung && npx cap sync android && npx cap open android",
+    "android:huawei":  "npm run build:huawei  && npx cap sync android && npx cap open android",
+    "android:aptoide": "npm run build:aptoide && npx cap sync android && npx cap open android",
+    "build:firetv":  "vite build --mode firetv",
+    "android:firetv":  "npm run build:firetv  && npx cap sync android && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.0.0",
+    "@capacitor-community/bluetooth-le": "^8.1.3",
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/cli": "^8.3.0",
+    "@capacitor/core": "^8.3.0",
+    "@capacitor/local-notifications": "^8.0.2",
+    "cordova-plugin-purchase": "^13.13.1",
+    "lucide-react": "^1.7.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^9.39.4",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.4.0",
+    "vite": "^8.0.1"
+  }
+}
